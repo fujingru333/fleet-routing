@@ -1,0 +1,100 @@
+buildscript {
+    ext {
+        aliyunPublic = 'https://maven.aliyun.com/repository/public/'
+    }
+
+    repositories {
+        mavenLocal()
+        maven { url "${aliyunPublic}" }
+        mavenCentral()
+    }
+}
+
+plugins {
+    id 'java-library'
+    id 'java'
+    id 'idea'
+    id "io.spring.dependency-management" version "1.1.5"
+    id 'org.springframework.boot' version "3.3.1"
+}
+
+
+/**
+ * ----------------------------------------------------------------------------
+ */
+group 'com.incar'
+version '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenLocal()
+    maven { url "${aliyunPublic}" }
+    mavenCentral()
+}
+
+//下载源码和文档
+//gradle cleanIdea idea
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+configurations.configureEach {
+    //去除springboot默认的logback
+    exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+    exclude module: 'logback-classic'
+    exclude module: 'logback-core'
+
+    //指定快照jar的更新策略
+    resolutionStrategy {
+        //缓存依赖时间、0代表不缓存
+        cacheChangingModulesFor 0, 'seconds'
+    }
+}
+
+dependencies {
+    // https://mvnrepository.com/artifact/org.projectlombok/lombok
+    compileOnly group: 'org.projectlombok', name: 'lombok', version: "1.18.34"
+    annotationProcessor group: 'org.projectlombok', name: 'lombok', version: "1.18.34"
+    // https://mvnrepository.com/artifact/com.google.guava/guava
+    implementation group: 'com.google.guava', name: 'guava', version: "33.2.1-jre"
+    //springboot支持
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-configuration-processor")
+    //springboot cache支持
+    implementation("org.springframework.boot:spring-boot-starter-cache")
+    //springboot aop支持
+    implementation("org.springframework.boot:spring-boot-starter-aop")
+    //springboot web支持
+    implementation("org.springframework.boot:spring-boot-starter-web")
+
+    //springboot log4j2支持
+    implementation('org.springframework.boot:spring-boot-starter-log4j2')
+    //disruptor(log4j2异步日志需要用到)
+    implementation group: 'com.lmax', name: 'disruptor', version: "3.3.4"
+    // https://mvnrepository.com/artifact/com.github.xiaoymin/knife4j-openapi3-jakarta-spring-boot-starter
+    implementation group: 'com.github.xiaoymin', name: 'knife4j-openapi3-jakarta-spring-boot-starter', version: "+"
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    // define a BOM and its version
+    implementation(platform("com.squareup.okhttp3:okhttp-bom:4.12.0"))
+    // define any required OkHttp artifacts without version
+    implementation("com.squareup.okhttp3:okhttp")
+    implementation("com.squareup.okhttp3:logging-interceptor")
+}
+
+test {
+    useJUnitPlatform()
+}
+
+//生成jar时打包源码
+tasks.register('sourceJar', Jar) {
+    from sourceSets.main.java.srcDirs
+    archiveClassifier.set("sources")
+}
+
