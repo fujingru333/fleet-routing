@@ -18,7 +18,7 @@ public class FleetController {
     @Autowired
     FleetService fleetService;
 
-    @RequestMapping(value = "/list", method = RequestMethod.GET)
+    @RequestMapping(value = "/serverDate", method = RequestMethod.GET)
     @Operation(summary = "服务器当前时间")
     @ApiResponse(responseCode = "200", description = "时间")
     public Result<String> serverDate() {
