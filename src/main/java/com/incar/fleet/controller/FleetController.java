@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
 import java.util.Date;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/fleet")
@@ -33,7 +34,14 @@ public class FleetController {
     @Operation(summary = "获取里程和耗时")
     @ApiResponse(responseCode = "200", description = "成功获取两点坐标之间的里程和耗时")
     public Result<String> getDistanceAndTime(@RequestBody GeoCoordinateBean geoCoordinate) throws IOException {
-        PointRes pointRes = PointRes.get(geoCoordinate.getStartLongitude(), geoCoordinate.getStartLatitude(), geoCoordinate.getEndLongitude(), geoCoordinate.getEndLatitude());
+        PointRes pointRes = PointRes.get(geoCoordinate.getStartLongitude(),
+                                        geoCoordinate.getStartLatitude(),
+                                        geoCoordinate.getEndLongitude(),
+                                        geoCoordinate.getEndLatitude());
+
+        if(Objects.isNull(pointRes)){
+            return Result.fail("获取两点坐标之间的里程和耗时失败");
+        }
         return Result.success(pointRes.toString());
     }
 }
