@@ -75,12 +75,5 @@ public record PointRes(double distance, int timeInSeconds) {
 
         return null;
     }
-
-
-    public static void main(String[] args) throws IOException {
-        PointRes pointRes = get(116.481028,39.989643, 116.465302,40.004717);
-        System.out.println(pointRes.toString());
-
-    }
 }
 
