@@ -1,6 +1,7 @@
 package com.incar.fleet.controller;
 
 import com.incar.base.result.Result;
+import com.incar.base.util.JsonUtil;
 import com.incar.fleet.bean.GeoCoordinateBean;
 import com.incar.fleet.service.FleetService;
 import com.incar.fleet.service.PointRes;
@@ -42,6 +43,7 @@ public class FleetController {
         if(Objects.isNull(pointRes)){
             return Result.fail("获取两点坐标之间的里程和耗时失败");
         }
-        return Result.success(pointRes.toString());
+        return Result.success(JsonUtil.toJson(pointRes));
     }
+
 }

@@ -45,6 +45,7 @@ public record PointRes(double distance, int timeInSeconds) {
 
         //获取响应
         Response response = call.execute();
+
         try(ResponseBody responseBody = response.body()){
             //对json字符串进行处理
             JsonNode jsonNode = JsonUtil.OBJECT_MAPPER.readTree(responseBody.string());
@@ -74,6 +75,7 @@ public record PointRes(double distance, int timeInSeconds) {
 
         return null;
     }
+
 
     public static void main(String[] args) throws IOException {
         PointRes pointRes = get(116.481028,39.989643, 116.465302,40.004717);
