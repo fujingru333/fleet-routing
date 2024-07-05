@@ -17,4 +17,14 @@ public class GeoCoordinateBean {
     private double endLongitude;
 
     private double endLatitude;
+
+    @Override
+    public String toString() {
+        return "GeoCoordinateBean{" +
+                "startLongitude=" + startLongitude +
+                ", startLatitude=" + startLatitude +
+                ", endLongitude=" + endLongitude +
+                ", endLatitude=" + endLatitude +
+                '}';
+    }
 }
