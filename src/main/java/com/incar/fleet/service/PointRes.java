@@ -1,24 +1,13 @@
 package com.incar.fleet.service;
 
-import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.util.JSONPObject;
 import com.incar.base.support_okhttp.OkHttpConfig;
 import com.incar.base.util.JsonUtil;
-import com.incar.fleet.enums.GDApiPropertiesEnum;
-import io.swagger.v3.core.util.Json;
 import okhttp3.*;
-import okio.Buffer;
-import okio.BufferedSource;
-import org.apache.commons.logging.LogFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.configurationprocessor.json.JSONObject;
 
-import javax.sound.midi.Soundbank;
-import java.io.BufferedOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 
 import static com.incar.fleet.enums.GDApiPropertiesEnum.*;
 
