@@ -4,10 +4,10 @@
 *.log.*
 *.lst
 
-gradle/
 .gradle/
 .idea/
 logs/
+gradle/
 
 **/logs/
 **/build/
