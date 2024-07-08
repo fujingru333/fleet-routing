@@ -16,7 +16,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static com.incar.fleet.enums.GDApiPropertiesEnum.*;
 
-@CacheConfig(keyGenerator = "myKeyGenerator")
 public record PointRes(double distance, int timeInSeconds) {
 
     static Logger logger = LoggerFactory.getLogger(OkHttpConfig.class);
