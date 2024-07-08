@@ -4,6 +4,7 @@ import com.incar.base.result.Result;
 import com.incar.base.util.JsonUtil;
 import com.incar.fleet.bean.ConfigBean;
 import com.incar.fleet.bean.GeoCoordinateBean;
+import com.incar.fleet.bean.TestBean;
 import com.incar.fleet.bean.VehicleRouteParamBean;
 import com.incar.fleet.service.FleetService;
 import com.incar.fleet.service.PointRes;
@@ -75,6 +76,13 @@ public class FleetController {
     @ApiResponse(responseCode = "200", description = "所有配置信息")
     public Result<List<ConfigBean>> listConfig() {
         return Result.success(fleetService.listConfig());
+    }
+
+    @RequestMapping(value = "/listTest", method = RequestMethod.GET)
+    @Operation(summary = "测试查询")
+    @ApiResponse(responseCode = "200", description = "")
+    public Result<List<TestBean>> listTest() {
+        return Result.success(fleetService.listTest());
     }
 
 }

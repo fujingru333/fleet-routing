@@ -31,6 +31,20 @@ spring:
   #缓存
   cache:
     type: simple
+  datasource:
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 15
+    #mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://10.0.11.21:33067/fleet-route?characterEncoding=utf8&useSSL=false&rewriteBatchedStatements=true&serverTimezone=GMT%2B8&generateSimpleParameterMetadata=true&allowPublicKeyRetrieval=True
+    username: root
+    password: root
+  jdbc:
+    template:
+      fetch-size: -1
+      max-rows: -1
+      query-timeout:
 
 springdoc:
   packages-to-scan:
