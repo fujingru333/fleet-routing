@@ -4,13 +4,19 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.incar.base.support_okhttp.OkHttpConfig;
 import com.incar.base.util.JsonUtil;
 import okhttp3.*;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.CacheConfig;
 
 import java.io.IOException;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static com.incar.fleet.enums.GDApiPropertiesEnum.*;
 
+@CacheConfig(keyGenerator = "myKeyGenerator")
 public record PointRes(double distance, int timeInSeconds) {
 
     static Logger logger = LoggerFactory.getLogger(OkHttpConfig.class);
@@ -18,8 +24,20 @@ public record PointRes(double distance, int timeInSeconds) {
 
     private static final String ROUTE_URL = "https://restapi.amap.com/v5/direction/driving";
 
+    private static final Map<String,PointRes> CACHE = new ConcurrentHashMap<>();
+
+    private static final StringBuffer CACHE_KEY = new StringBuffer();
     public static PointRes get(double lng1, double lat1, double lng2, double lat2) throws IOException {
-        //todo 调用高德api获取到对应的最短路程河时间
+        //todo 调用高德api获取到对应的最短路程河时间 并使用concurrenthashmap进行缓存
+        if(StringUtils.isNoneBlank(CACHE_KEY.toString())){
+            CACHE_KEY.setLength(0);
+        }
+        CACHE_KEY.append(lng1).append("_").append(lat1).append("to").append(lng2).append("_").append(lat2);
+        PointRes pointRes = CACHE.get(CACHE_KEY.toString());
+        if (Objects.nonNull(pointRes)) {
+            return pointRes;
+        }
+
         //构建 httpurl
         HttpUrl pathUrl = HttpUrl.get(ROUTE_URL)
                 .newBuilder()
@@ -66,7 +84,9 @@ public record PointRes(double distance, int timeInSeconds) {
                     return null;
                 }
                 int timeInSeconds = cost.get("duration").asInt();
-                return new PointRes(distance,timeInSeconds);
+                PointRes cacheData = new PointRes(distance,timeInSeconds);
+                CACHE.put(CACHE_KEY.toString(),cacheData);
+                return cacheData;
             }
 
         }catch (IOException ex){

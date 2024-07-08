@@ -28,6 +28,9 @@ spring:
     active: dev
   freemarker:
     checkTemplateLocation: false
+  #缓存
+  cache:
+    type: simple
 
 springdoc:
   packages-to-scan:

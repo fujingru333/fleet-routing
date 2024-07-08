@@ -34,6 +34,7 @@ public class FleetController {
     @RequestMapping(value = "/getDistanceAndTime", method = RequestMethod.POST)
     @Operation(summary = "获取里程和耗时")
     @ApiResponse(responseCode = "200", description = "成功获取两点坐标之间的里程和耗时")
+    //@Cacheable(value = "getDistAndtime", keyGenerator = "myKeyGenerator")
     public Result<String> getDistanceAndTime(@RequestBody GeoCoordinateBean geoCoordinate) throws IOException {
         PointRes pointRes = PointRes.get(geoCoordinate.getStartLongitude(),
                                         geoCoordinate.getStartLatitude(),
@@ -45,5 +46,7 @@ public class FleetController {
         }
         return Result.success(JsonUtil.toJson(pointRes));
     }
+
+
 
 }
