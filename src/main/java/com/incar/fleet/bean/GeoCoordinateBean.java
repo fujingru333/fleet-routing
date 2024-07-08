@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 public class GeoCoordinateBean {
     //经度
     private double startLongitude;
-
     //纬度
     private double startLatitude;
 
